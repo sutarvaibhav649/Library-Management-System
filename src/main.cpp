@@ -1,10 +1,22 @@
+#include "../includes/User.h"
 #include<iostream>
 using namespace std;
 
 int main(){
 
-    cout << "📚 Welcome to the Library Management System" << endl;
-    cout << "Initializing Enviornment" << endl;
+    User u1(101, "Alice");
+    User u2(102, "Bob");
+
+    u1.issueBook(1);
+    u1.issueBook(2);
+    u1.issueBook(1); // duplicate test
+
+    u2.issueBook(3);
+    u2.returnBook(4); // invalid test
+
+    u1.displayUser();
+    u2.displayUser();
+
     return 0;
 
 }
