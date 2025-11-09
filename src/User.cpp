@@ -1,55 +1,57 @@
 #include "../includes/User.h"
-#include <algorithm>
 
-// 🟥 Default constructor
-User::User()
-    :userId(0), userName("unknown") {}
+// Default constructor
+User::User() : userId(0), userName("Unknown") {}
 
-// 🟥 parameterized constructor
+// Parameterized constructor
 User::User(int userId, const std::string &userName)
-    :userId(userId), userName(userName) {}
+    : userId(userId), userName(userName) {}
 
-// ✅ getter method
-int User::getUserId() const {return userId;}
-const std::string& User::getUserName() const {return userName;}
+// Getter for user ID
+int User::getUserId() const { return userId; }
 
-// 🟥 core functionalities
-// check book is already issued
+// Getter for user name
+const std::string& User::getUserName() const { return userName; }
+
+// ✅ Getter for issued books
+const std::vector<int>& User::getIssuedBooks() const { return issuedBooks; }
+
+// Check if user has a specific book
 bool User::hasBook(int bookId) const {
-    return std::find(issuedBook.begin(),issuedBook.end(),bookId) != issuedBook.end();
+    return std::find(issuedBooks.begin(), issuedBooks.end(), bookId) != issuedBooks.end();
 }
 
-// ✅ issue a new book
+// Issue a new book
 void User::issueBook(int bookId) {
     if (!hasBook(bookId)) {
-        issuedBook.push_back(bookId);
+        issuedBooks.push_back(bookId);
     } else {
         std::cout << "⚠️  Book ID " << bookId << " is already issued to " << userName << ".\n";
     }
 }
 
-// ✅ Return a book
+// Return a book
 void User::returnBook(int bookId) {
-    auto it = std::find(issuedBook.begin(), issuedBook.end(), bookId);
-    if (it != issuedBook.end()) {
-        issuedBook.erase(it);
+    auto it = std::find(issuedBooks.begin(), issuedBooks.end(), bookId);
+    if (it != issuedBooks.end()) {
+        issuedBooks.erase(it);
     } else {
         std::cout << "⚠️  Book ID " << bookId << " not found in " << userName << "'s issued list.\n";
     }
 }
 
-// ✅ Display user info
+// Display user details
 void User::displayUser() const {
     std::cout << "---------------------------------------\n";
     std::cout << "👤 User ID   : " << userId << "\n";
     std::cout << "🧾 Name      : " << userName << "\n";
     std::cout << "📚 Issued Books: ";
-    if (issuedBook.empty()) {
+    if (issuedBooks.empty()) {
         std::cout << "None";
     } else {
-        for (size_t i = 0; i < issuedBook.size(); ++i) {
-            std::cout << issuedBook[i];
-            if (i != issuedBook.size() - 1) std::cout << ", ";
+        for (size_t i = 0; i < issuedBooks.size(); ++i) {
+            std::cout << issuedBooks[i];
+            if (i != issuedBooks.size() - 1) std::cout << ", ";
         }
     }
     std::cout << "\n---------------------------------------\n";

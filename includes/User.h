@@ -4,28 +4,31 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <algorithm>
 
-class User{
-    private:
-        int userId;
-        std::string userName;
-        std::vector<int> issuedBook;
-    public:
-        //🟥 constructors
-        User();
-        User(int userId, const std::string &userName);
+class User {
+private:
+    int userId;
+    std::string userName;
+    std::vector<int> issuedBooks; // ✅ renamed for clarity
 
-        // ✅ getter methods
-        int getUserId () const;
-        const std::string& getUserName() const;
+public:
+    // ✅ Constructors
+    User();
+    User(int userId, const std::string &userName);
 
-        // 🟥 core functionalities
-        void issueBook(int bookId);
-        void returnBook(int bookId);
-        bool hasBook(int bookId) const;
+    // ✅ Getters
+    int getUserId() const;
+    const std::string& getUserName() const;
+    const std::vector<int>& getIssuedBooks() const; // ✅ NEW getter added
 
-        // Display
-        void displayUser() const;
-};  
+    // ✅ Core functionalities
+    void issueBook(int bookId);
+    void returnBook(int bookId);
+    bool hasBook(int bookId) const;
+
+    // ✅ Display
+    void displayUser() const;
+};
 
 #endif

@@ -1,0 +1,37 @@
+version: '3.9'
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: librarydb
+      MYSQL_USER: vaibhav
+      MYSQL_PASSWORD: pass123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - library_net
+
+  cpp-app:
+    build: .
+    container_name: cpp-library-system
+    depends_on:
+      - mysql-db
+    environment:
+      DB_HOST: mysql-db
+      DB_USER: vaibhav
+      DB_PASS: pass123
+      DB_NAME: librarydb
+    networks:
+      - library_net
+    stdin_open: true
+    tty: true
+
+networks:
+  library_net:
+
+volumes:
+  mysql_data:
